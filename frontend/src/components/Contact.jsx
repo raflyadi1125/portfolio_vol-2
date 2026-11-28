@@ -43,6 +43,10 @@ const contacts = [
   },
 ];
 
+// Alamat backend. Di Vercel (frontend) isi VITE_API_URL dengan alamat backend
+// online, tanpa garis miring di akhir. Kalau kosong, memakai backend lokal.
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+
 const fieldClass =
   "box-border w-full rounded-xl border border-line bg-bg px-4 py-3 text-sm text-ink outline-none transition-all duration-200 placeholder:text-muted focus:border-accent focus:ring-2 focus:ring-accent/25 sm:py-3.5 sm:text-base";
 
@@ -74,7 +78,7 @@ function Contact() {
     setIsError(false);
 
     try {
-      const response = await fetch("http://localhost:5000/api/contact", {
+      const response = await fetch(`${API_URL}/api/contact`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

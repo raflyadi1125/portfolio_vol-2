@@ -1,0 +1,15 @@
+# Dependensi (dipasang ulang dengan npm install)
+node_modules/
+
+# Rahasia: JANGAN pernah di-commit
+.env
+.env.*
+!.env.example
+
+# Vercel
+.vercel/
+
+# Log dan sisa sistem
+*.log
+npm-debug.log*
+.DS_Store

@@ -1,0 +1,21 @@
+/* ============================================================
+   TEMA GELAP
+   Aktif saat <html data-theme="dark">.
+   Hanya berisi variabel warna. Ubah warna di sini saja.
+   ============================================================ */
+:root[data-theme="dark"] {
+  --c-bg: #1a120c;          /* latar */
+  --c-surface: #271b13;     /* permukaan / kartu */
+  --c-text: #f3e8da;        /* teks utama */
+  --c-accent: #d4905f;      /* aksen */
+  --c-accent-hover: #e2a77c;
+  --c-on-accent: #1a120c;   /* teks di atas warna aksen */
+  --c-muted: #a8977f;       /* redup */
+  --c-border: #3a2a1d;
+  --c-glow: rgba(212, 144, 95, 0.3);
+
+  --grain-opacity: 0.06;
+  --grain-blend: screen;
+
+  color-scheme: dark;
+}

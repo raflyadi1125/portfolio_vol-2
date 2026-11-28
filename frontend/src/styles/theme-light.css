@@ -1,0 +1,20 @@
+/* ============================================================
+   TEMA TERANG (default)
+   Hanya berisi variabel warna. Ubah warna di sini saja.
+   ============================================================ */
+:root {
+  --c-bg: #f6efe6;          /* latar */
+  --c-surface: #e9dccb;     /* permukaan / kartu */
+  --c-text: #2b1d14;        /* teks utama */
+  --c-accent: #a8643a;      /* aksen */
+  --c-accent-hover: #8f5230;
+  --c-on-accent: #ffffff;   /* teks di atas warna aksen */
+  --c-muted: #8c7b6b;       /* redup */
+  --c-border: #d6c4ad;
+  --c-glow: rgba(168, 100, 58, 0.28);
+
+  --grain-opacity: 0.08;
+  --grain-blend: multiply;
+
+  color-scheme: light;
+}

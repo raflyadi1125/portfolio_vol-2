@@ -1,5 +1,15 @@
+import Reveal from "./Reveal";
+
 function Experience() {
+  // period dan links boleh dikosongkan; bagian itu otomatis tidak ditampilkan.
   const experiences = [
+    {
+      position: "Koordinator Pengembangan Sumber Daya Mahasiswa",
+      organization: "Senat Mahasiswa Fakultas Teknik dan Pertanian",
+      period: "2026 - Now",
+      description:
+        "Mengoordinasikan tim yang beranggotakan 9 orang pada bidang pengembangan sumber daya mahasiswa.",
+    },
     {
       position: "Ketua",
       organization: "HIMATIF",
@@ -8,7 +18,7 @@ function Experience() {
         "Memimpin organisasi mahasiswa dalam menjalankan program kerja, mengoordinasikan pengurus, serta mengembangkan kegiatan yang mendukung peningkatan kemampuan dan kontribusi mahasiswa Teknik Informatika.",
       links: [
         {
-          label: "Lihat dokumentasi →",
+          label: "Lihat dokumentasi",
           url: "https://www.instagram.com/p/DUgoAHRklRD/",
         },
       ],
@@ -21,7 +31,7 @@ function Experience() {
         "Mengembangkan website organisasi menggunakan teknologi web modern untuk menyediakan informasi dan kebutuhan digital organisasi.",
       links: [
         {
-          label: "GitHub →",
+          label: "GitHub",
           url: "https://github.com/himatifuninus/profile-HIMATIF",
         },
       ],
@@ -34,65 +44,110 @@ function Experience() {
         "Bertanggung jawab dalam pengelolaan administrasi organisasi, penyusunan dokumen, pencatatan kegiatan, serta membantu koordinasi dan pelaksanaan berbagai program kerja UKM BIAS Nusantara.",
       links: [
         {
-          label: "Lihat dokumentasi →",
+          label: "Lihat dokumentasi",
           url: "https://www.instagram.com/p/DXO_ZYlE-B2/?img_index=2",
         },
       ],
+    },
+    {
+      position: "Mentor LDKM",
+      organization: "Fakultas Teknik",
+      // period: "20xx",  <- isi tahunnya kalau mau ditampilkan
+      description:
+        "Membimbing 8 peserta sebagai mentor pada kegiatan LDKM Fakultas Teknik.",
+    },
+    {
+      position: "Mentor PKKMB",
+      organization: "Universitas Islam Nusantara",
+      // period: "20xx",  <- isi tahunnya kalau mau ditampilkan
+      description:
+        "Membimbing 20 peserta sebagai mentor pada kegiatan PKKMB tingkat universitas.",
     },
   ];
 
   return (
     <section
       id="experience"
-      className="scroll-mt-10 min-h-[80vh] bg-background px-5 py-16 sm:px-6 sm:py-20 md:px-12 lg:px-24"
+      className="relative isolate min-h-[80vh] overflow-hidden bg-surface/40 px-5 py-20 sm:px-6 sm:py-24 md:px-12 lg:px-24"
     >
+      {/* Angka dekoratif */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-4 top-6 -z-10 select-none font-display text-[10rem] font-bold leading-none text-accent/10 sm:text-[16rem]"
+      >
+        05
+      </span>
+
       <div className="mx-auto max-w-6xl">
-        <p className="mb-2 text-xs font-medium uppercase tracking-[0.2em] text-navy sm:text-sm">
-          Pengalaman
-        </p>
+        <Reveal>
+          <p className="inline-flex items-center gap-3 text-xs font-medium uppercase tracking-[0.2em] text-accent sm:text-sm">
+            <span className="h-px w-8 bg-accent" />
+            Pengalaman
+          </p>
+        </Reveal>
 
-        <h2 className="mb-8 text-3xl font-bold tracking-tight text-dark sm:text-4xl md:mb-12 md:text-5xl">
-          My Experience
-        </h2>
+        <Reveal delay={100}>
+          <h2 className="mb-10 mt-4 text-4xl font-semibold tracking-tight text-ink sm:text-5xl md:mb-14 md:text-6xl">
+            My <span className="text-accent">Experience</span>
+          </h2>
+        </Reveal>
 
-        <div className="flex flex-col gap-4 sm:gap-5">
-          {experiences.map((experience) => (
-            <div
-              className="rounded-xl border border-gray-border bg-white p-5 transition-all duration-300 hover:border-navy-light sm:p-6 md:p-7"
-              key={experience.position}
-            >
-              <div className="flex flex-col gap-2 md:flex-row md:items-start md:justify-between md:gap-5">
-                <h3 className="mb-0 text-lg font-semibold leading-snug text-dark sm:text-xl md:text-2xl">
-                  {experience.position}
-                </h3>
+        <div className="border-b border-line">
+          {experiences.map((experience, index) => (
+            <Reveal key={experience.position} delay={(index % 3) * 100}>
+              <div className="group grid gap-3 border-t border-line py-7 transition-colors md:-mx-4 md:px-4 duration-300 hover:bg-bg/70 md:grid-cols-[14rem_1fr] md:gap-8 md:py-8">
+                {/* Periode dan organisasi */}
+                <div>
+                  {experience.period && (
+                    <p className="font-display text-xl font-semibold text-accent sm:text-2xl">
+                      {experience.period}
+                    </p>
+                  )}
+                  <p className="mt-1 text-sm font-medium text-ink/70 sm:text-base">
+                    {experience.organization}
+                  </p>
+                </div>
 
-                <span className="shrink-0 text-sm font-medium text-navy md:pt-1">
-                  {experience.period}
-                </span>
+                {/* Isi */}
+                <div>
+                  <h3 className="text-xl font-semibold leading-snug text-ink transition-colors duration-300 group-hover:text-accent sm:text-2xl">
+                    {experience.position}
+                  </h3>
+
+                  <p className="mt-3 text-sm leading-7 text-ink/75 sm:text-base sm:leading-8">
+                    {experience.description}
+                  </p>
+
+                  {experience.links && experience.links.length > 0 && (
+                    <div className="mt-5 flex flex-wrap gap-3">
+                      {experience.links.map((link) => (
+                        <a
+                          key={link.label}
+                          href={link.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="group/link inline-flex items-center gap-1.5 rounded-full border border-line bg-bg px-4 py-2 text-sm font-medium text-accent no-underline transition-all duration-300 hover:border-accent hover:bg-accent hover:text-on-accent"
+                        >
+                          {link.label}
+                          <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2.2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            aria-hidden="true"
+                            className="h-3.5 w-3.5 transition-transform duration-300 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5"
+                          >
+                            <path d="M7 17L17 7M8 7h9v9" />
+                          </svg>
+                        </a>
+                      ))}
+                    </div>
+                  )}
+                </div>
               </div>
-
-              <h4 className="mb-4 text-sm font-medium text-gray-dark sm:text-base">
-                {experience.organization}
-              </h4>
-
-              <p className="text-sm leading-7 text-gray-dark sm:text-base sm:leading-8">
-                {experience.description}
-              </p>
-
-              <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2">
-                {experience.links.map((link) => (
-                  <a
-                    key={link.label}
-                    href={link.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-sm font-medium text-navy no-underline transition-colors duration-200 hover:text-navy-light hover:underline sm:text-base"
-                  >
-                    {link.label}
-                  </a>
-                ))}
-              </div>
-            </div>
+            </Reveal>
           ))}
         </div>
       </div>

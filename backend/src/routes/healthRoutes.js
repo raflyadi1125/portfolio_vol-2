@@ -12,6 +12,10 @@ router.get("/", async (req, res) => {
       database: "connected",
     });
   } catch (error) {
+    // Penyebab gagalnya hanya dicatat di log (Vercel > Logs),
+    // pengunjung tetap menerima pesan umum tanpa detail internal.
+    console.error("Health check gagal:", error.message);
+
     res.status(503).json({
       status: "error",
       database: "disconnected",

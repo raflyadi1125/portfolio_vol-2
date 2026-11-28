@@ -1,5 +1,7 @@
 import Reveal from "./Reveal";
 
+const TECH_STACK = ["React", "Tailwind CSS", "Node.js", "PostgreSQL"];
+
 function Hero() {
   return (
     <section className="relative isolate flex min-h-[90vh] items-center overflow-hidden bg-bg px-5 py-20 sm:px-6 sm:py-24">
@@ -76,11 +78,66 @@ function Hero() {
               </a>
             </div>
           </Reveal>
+
+          {/* Tech stack + GitHub */}
+          <Reveal delay={500}>
+            <div className="mt-10 flex flex-col items-center gap-4 border-t border-line pt-6 sm:flex-row sm:gap-5 lg:items-center lg:justify-start">
+              <span className="text-sm text-ink/60">Stack yang saya pakai</span>
+
+              <ul className="flex flex-wrap justify-center gap-2 lg:justify-start">
+                {TECH_STACK.map((tech) => (
+                  <li
+                    key={tech}
+                    className="rounded-full border border-line bg-surface px-3 py-1 text-xs font-medium text-ink/80 sm:text-sm"
+                  >
+                    {tech}
+                  </li>
+                ))}
+              </ul>
+
+              <a
+                href="https://github.com/raflyadi1125"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="GitHub Adi Muchamad Rafly"
+                className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-line text-ink/70 transition-colors duration-300 hover:border-accent hover:text-accent"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                  className="h-4 w-4"
+                >
+                  <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+                </svg>
+              </a>
+            </div>
+          </Reveal>
         </div>
 
         {/* Kartu profil */}
         <Reveal delay={250} className="relative mx-auto w-full max-w-xs sm:max-w-sm">
           <div className="relative aspect-[4/5] w-full">
+            {/* Tekstur titik-titik di belakang kartu */}
+            <div
+              aria-hidden="true"
+              className="absolute -inset-10 -z-10 text-accent/40 [background-image:radial-gradient(currentColor_1.5px,transparent_1.5px)] [background-size:18px_18px] [mask-image:radial-gradient(circle,black_35%,transparent_72%)]"
+            />
+
+            {/* Ring putus-putus yang berputar pelan, dengan satu titik orbit */}
+            <div
+              aria-hidden="true"
+              className="absolute left-1/2 top-1/2 hidden aspect-square w-[125%] -translate-x-1/2 -translate-y-1/2 sm:block"
+            >
+              <div className="relative h-full w-full animate-spin rounded-full border border-dashed border-accent/40 [animation-duration:40s] motion-reduce:animate-none">
+                <span className="absolute -top-1.5 left-1/2 h-3 w-3 -translate-x-1/2 rounded-full bg-accent shadow-md shadow-accent/40" />
+              </div>
+            </div>
+
             {/* Bingkai di belakang kartu */}
             <div
               aria-hidden="true"
@@ -93,17 +150,12 @@ function Hero() {
                 aria-hidden="true"
                 className="absolute -top-10 left-1/2 h-48 w-48 -translate-x-1/2 rounded-full bg-accent/25 blur-3xl"
               />
-              <span className="relative font-display text-8xl font-semibold tracking-tight text-accent sm:text-9xl">
-                AR
-              </span>
-
-              {/* Ganti inisial di atas dengan fotomu:
+              {/* Path dari folder public tidak boleh pakai "../public", cukup "/profile/..." */}
               <img
-                src="/foto-profil.jpg"
+                src="/profile/Foto_Ketua_Adi-Mr.png"
                 alt="Adi Muchamad Rafly"
                 className="absolute inset-0 h-full w-full object-cover"
               />
-              */}
             </div>
 
             {/* Chip melayang */}
@@ -116,6 +168,24 @@ function Hero() {
             <span className="absolute -bottom-4 left-8 animate-float rounded-full border border-line bg-bg/90 px-4 py-2 text-sm font-medium text-ink shadow-md backdrop-blur">
               Technology
             </span>
+
+            {/* Kartu kode: elemen utama yang mencolok */}
+            <div
+              aria-hidden="true"
+              className="absolute -bottom-10 -right-4 hidden rounded-2xl border border-line bg-bg/90 px-4 py-3 font-mono text-xs leading-6 text-ink shadow-lg backdrop-blur sm:block lg:-right-12"
+            >
+              <p className="text-ink/50">{"// Adi Muchamad Rafly"}</p>
+              <p>
+                <span className="text-accent">const</span> adi = {"{"}
+              </p>
+              <p className="pl-4">
+                kampus: <span className="text-accent">"Teknik Informatika"</span>,
+              </p>
+              <p className="pl-4">
+                fokus: <span className="text-accent">"Web Development"</span>,
+              </p>
+              <p>{"};"}</p>
+            </div>
           </div>
         </Reveal>
       </div>

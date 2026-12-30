@@ -1,49 +1,39 @@
-import { useState } from "react";
-import { BrowserRouter, Routes, Route, useNavigate } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 
 import Home from "./components/Home";
 import Navbar from "./components/Navbar";
-import Hero from "./components/Hero";
 import About from "./components/About";
 import School from "./components/School";
-import Skills from "./components/Skills";
-import Projects from "./components/Projects";
+import Works from "./components/Works";
 import Experience from "./components/Experience";
-import Certificates from "./components/Certificates";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 
+const keAtas = () => window.scrollTo({ top: 0, behavior: "smooth" });
+
 function Portfolio() {
-  const [isExiting, setIsExiting] = useState(false);
-  const navigate = useNavigate();
-
-  const handleHome = () => {
-    setIsExiting(true);
-
-    setTimeout(() => {
-      navigate("/");
-    }, 600);
-  };
-
+  // Jangan beri class page-enter di sini: transform merusak menu fixed
   return (
-    <div className={isExiting ? "page-exit" : "page-enter"}>
-      <header className="sticky top-0 z-50">
-        <Navbar onHome={handleHome} />
+    <>
+      <header className="fixed inset-x-0 top-0 z-50">
+        <Navbar onHome={keAtas} />
       </header>
 
       <main>
-        <Hero />
-        <About />
-        <School />
-        <Skills />
-        <Projects />
-        <Experience />
-        <Certificates />
+        <Home />
+        <div id="about">
+          <About />
+          <div className="grid gap-12 bg-gradient-to-b from-accent/20 to-bg to-70% px-5 pb-24 pt-16 sm:px-10 lg:grid-cols-2">
+            <School />
+            <Experience />
+          </div>
+        </div>
+        <Works />
         <Contact />
       </main>
 
-      <Footer onHome={handleHome} />
-    </div>
+      <Footer onHome={keAtas} />
+    </>
   );
 }
 
@@ -51,9 +41,8 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<Home />} />
-
-        <Route path="/portfolio" element={<Portfolio />} />
+        <Route path="/" element={<Portfolio />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>
   );

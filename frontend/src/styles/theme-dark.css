@@ -14,10 +14,10 @@
   --grain-blend: screen;
 
   /* Pemandangan Home */
-  --c-sky-1: #081a38;
-  --c-sky-2: #1b3a5c;
-  --c-sky-3: #3a6488;
-  --scene-light: 1;
+  --c-sky-1: #070b16;
+  --c-sky-2: #070b16;
+  --c-sky-3: #070b16;
+  --c-star: #4f8cff;
 
   color-scheme: dark;
 }

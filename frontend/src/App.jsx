@@ -23,7 +23,7 @@ function Portfolio() {
         <Home />
         <div id="about">
           <About />
-          <div className="grid gap-12 bg-gradient-to-b from-accent/20 to-bg to-70% px-5 pb-24 pt-16 sm:px-10 lg:grid-cols-2">
+          <div className="grid gap-12 bg-gradient-to-b from-accent/20 via-bg to-accent/20 px-5 pb-24 pt-16 sm:px-10 lg:grid-cols-2">
             <School />
             <Experience />
           </div>

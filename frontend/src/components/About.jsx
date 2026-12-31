@@ -1,4 +1,3 @@
-import Reveal from "./Reveal";
 import { useEffect, useRef } from "react";
 
 const FOTO = "/profile/Foto_Ketua_Adi-Mr.png";
@@ -81,15 +80,21 @@ function FotoRontgen() {
 const tombol =
   "inline-block rounded-full bg-accent px-6 py-3 text-sm font-semibold text-on-accent no-underline transition-transform hover:-translate-y-1";
 
+// Urutan muncul mengikuti scroll: judul (0), foto (1), teks (2)
+const muncul = (urutan) => {
+  const nilai = `clamp(0, calc(var(--masuk, 1) * 2 - ${urutan * 0.5}), 1)`;
+  return { opacity: nilai, scale: `calc(0.92 + ${nilai} * 0.08)` };
+};
+
 function About() {
   return (
     <section className="flex flex-col bg-gradient-to-b from-bg from-50% to-accent/20 px-5 pb-16 pt-24 text-ink sm:px-10">
-      <Reveal>
+      <div style={muncul(0)}>
         <h2 className="text-center text-4xl font-bold text-ink sm:text-6xl">About Me</h2>
-      </Reveal>
+      </div>
 
       <div className="mx-auto mt-10 grid w-full max-w-6xl items-end gap-8 text-center lg:grid-cols-3 lg:text-left">
-        <Reveal delay={100} className="lg:self-center">
+        <div className="lg:self-center" style={muncul(2)}>
           <h3 className="text-4xl font-extrabold leading-tight text-ink sm:text-5xl">
             <span className="text-accent">Hi, I&rsquo;m</span>
             <br />
@@ -102,13 +107,13 @@ function About() {
           >
             Download CV
           </a>
-        </Reveal>
+        </div>
 
-        <Reveal delay={200} className="order-last lg:order-none">
+        <div className="order-last lg:order-none" style={muncul(1)}>
           <FotoRontgen />
-        </Reveal>
+        </div>
 
-        <Reveal delay={300} className="lg:self-center">
+        <div className="lg:self-center" style={muncul(2)}>
           <p className="leading-8 text-ink/75">
             Saya mahasiswa Teknik Informatika yang memiliki minat pada
             pengembangan website, khususnya frontend. Saya juga aktif dalam
@@ -118,7 +123,7 @@ function About() {
           <a href="#projects" className={`${tombol} mt-6`}>
             Lihat Project
           </a>
-        </Reveal>
+        </div>
       </div>
     </section>
   );
